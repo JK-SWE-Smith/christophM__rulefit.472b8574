@@ -122,9 +122,9 @@ class FriedScale:
     def train(self, X):
         # get multipliers
         if self.winsorizer != None:
-            X_trimmed = self.winsorizer.trim(X)
-        else:
             X_trimmed = X
+        else:
+            X_trimmed = self.winsorizer.trim(X)
 
         scale_multipliers = np.ones(X.shape[1])
         for i_col in np.arange(X.shape[1]):
