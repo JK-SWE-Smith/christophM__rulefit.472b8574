@@ -116,30 +116,26 @@ class FriedScale:
     """
 
     def __init__(self, winsorizer=None):
-        self.scale_multipliers = None
+        """TODO: Implement this function"""
         self.winsorizer = winsorizer
+        self.stddev = None
 
     def train(self, X):
-        # get multipliers
-        if self.winsorizer != None:
-            X_trimmed = self.winsorizer.trim(X)
-        else:
-            X_trimmed = X
-
-        scale_multipliers = np.ones(X.shape[1])
-        for i_col in np.arange(X.shape[1]):
-            num_uniq_vals = len(np.unique(X[:, i_col]))
-            if (
-                num_uniq_vals > 2
-            ):  # don't scale binary variables which are effectively already rules
-                scale_multipliers[i_col] = 0.4 / (1.0e-12 + np.std(X_trimmed[:, i_col]))
-        self.scale_multipliers = scale_multipliers
+        """TODO: Implement this function"""
+        # Train the winsorizer
+        self.winsorizer.train(X)
+        # Get winsorized X and compute standard deviation
+        winsorized_X = self.winsorizer.trim(X)
+        self.stddev = np.std(winsorized_X, axis=0)
 
     def scale(self, X):
-        if self.winsorizer != None:
-            return self.winsorizer.trim(X) * self.scale_multipliers
-        else:
-            return X * self.scale_multipliers
+        """TODO: Implement this function"""
+        # Winsorize the data
+        winsorized_X = self.winsorizer.trim(X)
+        # Apply Friedman scaling: 0.4 * l* / std(l*)
+        # Handle potential division by zero
+        stddev_adj = np.where(self.stddev == 0, 1, self.stddev)
+        return 0.4 * winsorized_X / stddev_adj
 
 
 class Rule:
