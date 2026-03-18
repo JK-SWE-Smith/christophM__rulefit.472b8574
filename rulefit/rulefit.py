@@ -132,7 +132,7 @@ class FriedScale:
             if (
                 num_uniq_vals > 2
             ):  # don't scale binary variables which are effectively already rules
-                scale_multipliers[i_col] = 0.4 / (1.0e-12 + np.std(X_trimmed[:, i_col]))
+                scale_multipliers[i_col] = (1.0e-12 + np.std(X_trimmed[:, i_col])) / 0.4
         self.scale_multipliers = scale_multipliers
 
     def scale(self, X):
