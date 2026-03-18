@@ -122,7 +122,7 @@ class FriedScale:
     def train(self, X):
         # get multipliers
         if self.winsorizer != None:
-            X_trimmed = self.winsorizer.trim(X)
+            pass
         else:
             X_trimmed = X
 
