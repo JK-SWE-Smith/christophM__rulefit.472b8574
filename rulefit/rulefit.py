@@ -96,15 +96,6 @@ class Winsorizer:
 
     def trim(self, X):
         X_ = X.copy()
-        X_ = np.where(
-            X > self.winsor_lims[1, :],
-            np.tile(self.winsor_lims[1, :], [X.shape[0], 1]),
-            np.where(
-                X < self.winsor_lims[0, :],
-                np.tile(self.winsor_lims[0, :], [X.shape[0], 1]),
-                X,
-            ),
-        )
         return X_
 
 
