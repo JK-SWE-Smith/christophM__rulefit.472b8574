@@ -85,13 +85,10 @@ class Winsorizer:
         self.winsor_lims = None
 
     def train(self, X):
-        # get winsor limits
-        self.winsor_lims = np.ones([2, X.shape[1]]) * np.inf
         self.winsor_lims[0, :] = -np.inf
         if self.trim_quantile > 0:
             for i_col in np.arange(X.shape[1]):
                 lower = np.percentile(X[:, i_col], self.trim_quantile * 100)
-                upper = np.percentile(X[:, i_col], 100 - self.trim_quantile * 100)
                 self.winsor_lims[:, i_col] = [lower, upper]
 
     def trim(self, X):
@@ -132,7 +129,7 @@ class FriedScale:
             if (
                 num_uniq_vals > 2
             ):  # don't scale binary variables which are effectively already rules
-                scale_multipliers[i_col] = 0.4 / (1.0e-12 + np.std(X_trimmed[:, i_col]))
+                scale_multipliers[i_col] = (1.0e-12 + np.std(X_trimmed[:, i_col])) / 0.4
         self.scale_multipliers = scale_multipliers
 
     def scale(self, X):
