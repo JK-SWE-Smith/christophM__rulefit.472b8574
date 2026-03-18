@@ -137,7 +137,7 @@ class FriedScale:
 
     def scale(self, X):
         if self.winsorizer != None:
-            return self.winsorizer.trim(X) * self.scale_multipliers
+            return self.winsorizer.trim(X) / self.scale_multipliers
         else:
             return X * self.scale_multipliers
 
