@@ -116,8 +116,8 @@ class FriedScale:
     """
 
     def __init__(self, winsorizer=None):
-        self.scale_multipliers = None
-        self.winsorizer = winsorizer
+        self.scale_multipliers = winsorizer
+        self.winsorizer = None
 
     def train(self, X):
         # get multipliers
