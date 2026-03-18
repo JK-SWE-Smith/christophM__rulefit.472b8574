@@ -120,20 +120,20 @@ class FriedScale:
         self.winsorizer = winsorizer
 
     def train(self, X):
-        # get multipliers
-        if self.winsorizer != None:
-            X_trimmed = self.winsorizer.trim(X)
-        else:
-            X_trimmed = X
 
         scale_multipliers = np.ones(X.shape[1])
+        self.scale_multipliers = scale_multipliers
         for i_col in np.arange(X.shape[1]):
             num_uniq_vals = len(np.unique(X[:, i_col]))
             if (
                 num_uniq_vals > 2
             ):  # don't scale binary variables which are effectively already rules
                 scale_multipliers[i_col] = 0.4 / (1.0e-12 + np.std(X_trimmed[:, i_col]))
-        self.scale_multipliers = scale_multipliers
+        # get multipliers
+        if self.winsorizer != None:
+            X_trimmed = self.winsorizer.trim(X)
+        else:
+            X_trimmed = X
 
     def scale(self, X):
         if self.winsorizer != None:
